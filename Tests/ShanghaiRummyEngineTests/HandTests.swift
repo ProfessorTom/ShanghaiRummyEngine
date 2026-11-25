@@ -51,4 +51,18 @@ import PlayingCards
             #expect(hand.score == 0)
         }
     }
+    
+    struct resetTests {
+        @Test func reset() {
+            var hand = Hand()
+            let expectedHand = Hand()
+            #expect(hand == expectedHand)
+
+            hand.add(Card.joker(.little))
+            #expect(hand != expectedHand)
+            
+            hand.reset()
+            #expect(hand == expectedHand)
+        }
+    }
 }

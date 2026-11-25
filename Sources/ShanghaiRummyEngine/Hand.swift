@@ -31,6 +31,10 @@ public struct Hand: Codable, Equatable {
         self.cards.append(contentsOf: cards)
     }
     
+    public mutating func reset() {
+        self.cards = []
+    }
+    
     private func getPoints(pip: Pip) -> Int {
         switch pip {
         case .ace:
