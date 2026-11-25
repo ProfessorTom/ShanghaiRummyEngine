@@ -38,4 +38,14 @@ public enum Round: Int, CaseIterable, Codable {
             return 11
         }
     }
+    
+    // Easily advance to the next round
+    public func next() -> Round? {
+        let allCases = Round.allCases
+        guard let currentIndex = allCases.firstIndex(of: self),
+              currentIndex + 1 < allCases.count else {
+            return nil // Game over!
+        }
+        return allCases[currentIndex + 1]
+    }
 }

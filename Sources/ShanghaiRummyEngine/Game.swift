@@ -41,4 +41,13 @@ public struct Game: Codable, Identifiable {
         dealer.deal(to: &players, cardCount: round.cardsToDeal)
     }
     
+    public mutating func endRound() {
+            // Game logic decides what happens next
+        if let nextRound = round.next() {
+            self.round = nextRound
+        } else {
+            endGame()
+        }
+    }
+}
 }

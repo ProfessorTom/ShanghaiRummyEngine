@@ -112,5 +112,42 @@ import Foundation
             #expect(numberOfCardsDeltToPlayer.allSatisfy({$0 == Round.twoSets.cardsToDeal}))
         }
     }
+    
+    struct endRound {
+        @Test func roundSequence() throws {
+            var game = try Game(players: GameTests.testingPlayers)
+            
+            let expectedRounds = Array(Round.allCases.dropFirst())
+            var rounds = [Round]()
+            
+            for _ in 0..<expectedRounds.count {
+                game.endRound()
+                rounds.append(game.round)
+            }
+            
+            #expect(rounds == expectedRounds)
+        }
+        
+        @Test func gameStaus() throws {
+            var game = try Game(players: GameTests.testingPlayers)
+            
+            let expectedStates = [
+                GameState.notStarted,
+                GameState.notStarted,
+                GameState.notStarted,
+                GameState.notStarted,
+                GameState.notStarted,
+                GameState.notStarted,
+                GameState.gameOver,
+            ]
+            var states = [GameState]()
+            
+            for _ in 0..<expectedStates.count {
+                game.endRound()
+                states.append(game.state)
+            }
+            
+            #expect(states == expectedStates)
+        }
+    }
 }
-
