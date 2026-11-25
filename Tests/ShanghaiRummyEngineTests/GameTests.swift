@@ -79,5 +79,38 @@ import Foundation
             #expect(game.state == .gameOver)
         }
     }
+    
+    struct startRound {
+        @Test func startRoundChangesGameStateToPlaying() throws {
+            var game = try Game(players: GameTests.testingPlayers)
+            #expect(game.state == .notStarted)
+            
+            game.startRound()
+            #expect(game.state == .playing)
+        }
+        
+        func getNumberOfCardsDelt( game: inout Game) -> [Int] {
+            let players = game.players
+            
+            var numberOfCardsDeltToPlayer = [Int]()
+            
+            for player in players {
+                numberOfCardsDeltToPlayer.append(player.hand.cards.count)
+            }
+            
+            return numberOfCardsDeltToPlayer
+        }
+        
+        @Test func startRoundDealsToPlayers() throws {
+            var game = try Game(players: GameTests.testingPlayers)
+            
+            var numberOfCardsDeltToPlayer = getNumberOfCardsDelt(game: &game)
+            #expect(numberOfCardsDeltToPlayer.allSatisfy({$0 == 0}))
+            
+            game.startRound()
+            numberOfCardsDeltToPlayer = getNumberOfCardsDelt(game: &game)
+            #expect(numberOfCardsDeltToPlayer.allSatisfy({$0 == Round.twoSets.cardsToDeal}))
+        }
+    }
 }
 
