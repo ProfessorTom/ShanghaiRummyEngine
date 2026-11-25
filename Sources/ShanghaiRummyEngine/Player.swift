@@ -26,6 +26,7 @@ public struct Player: CustomStringConvertible, Codable {
         resetNumberOfBuys()
     }
     
+    // MARK: - Buy functionality
     public mutating func resetNumberOfBuys() {
         numberOfBuysLeft = 3
     }
