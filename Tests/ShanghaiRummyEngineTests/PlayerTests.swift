@@ -1,0 +1,60 @@
+//
+//  PlayerTests.swift
+//  ShanghaiRummyEngine
+//
+//  Created by Tomas Gallucci on 11/24/26.
+//
+
+import Testing
+@testable import ShanghaiRummyEngine
+
+@Suite struct PlayerTests {
+    struct defaults {
+        @Test func name() {
+            let name = "some name"
+            let player = Player(name: name)
+            #expect(player.name == name)
+        }
+        
+        @Test func emptyHand() {
+            let player = Player(name: "G I Jane")
+            #expect(player.hand == Hand())
+        }
+        
+        @Test func scoreIsZero() {
+            let player = Player(name: "Fred Smith")
+            #expect(player.score == 0)
+        }
+        
+        @Test func numberOfBuysLeft() {
+            let player = Player(name: "G I Joe")
+            #expect(player.numberOfBuysLeft == 3)
+        }
+    }
+    
+    struct numberOfBuys {
+        @Test func cantDecrementPastZero() {
+            var player = Player(name: "player")
+            #expect(player.numberOfBuysLeft == 3)
+            
+            for _ in 0..<4 {
+                player.decrementNumberOfBuys()
+            }
+            #expect(player.numberOfBuysLeft == 0)
+        }
+        
+        @Test func resetNumberOfBuys() {
+            var player = Player(name: "player")
+            #expect(player.numberOfBuysLeft == 3)
+            
+            player.decrementNumberOfBuys()
+            #expect(player.numberOfBuysLeft == 2)
+
+            player.resetNumberOfBuys()
+            #expect(player.numberOfBuysLeft == 3)
+        }
+    }
+
+
+}
+

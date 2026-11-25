@@ -12,12 +12,33 @@ public struct Player: CustomStringConvertible, Codable {
     public let name: String
     public var hand = Hand()
     public private(set) var score: Int = 0
+    public private(set) var numberOfBuysLeft: Int = 0 {
+        didSet {
+                // If it ever drops below 0, force it back to 0
+            if numberOfBuysLeft < 0 {
+                numberOfBuysLeft = 0
+            }
+        }
+    }
+    
+    public init(name: String) {
+        self.name = name
+        resetNumberOfBuys()
+    }
+    
+    public mutating func resetNumberOfBuys() {
+        numberOfBuysLeft = 3
+    }
+    
+    public mutating func decrementNumberOfBuys() {
+        numberOfBuysLeft -= 1
     }
     
     public var description: String {
         """
         Name: \(name)
         Score: \(score)
+        Number of Buys Left: \(numberOfBuysLeft)
         hand: \(hand.cards)
         """
     }
@@ -29,3 +50,4 @@ import Playgrounds
     player.hand.add([Card.joker(.big)])
     print(player)
 }
+
