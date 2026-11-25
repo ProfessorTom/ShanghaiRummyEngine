@@ -34,6 +34,10 @@ public struct Player: CustomStringConvertible, Codable {
         numberOfBuysLeft -= 1
     }
     
+    
+    public mutating func addHandScoreToPlayersScore() {
+        self.score += self.hand.score
+    }
     public var description: String {
         """
         Name: \(name)

@@ -7,6 +7,7 @@
 
 import Testing
 @testable import ShanghaiRummyEngine
+import PlayingCards
 
 @Suite struct PlayerTests {
     struct defaults {
@@ -55,6 +56,32 @@ import Testing
         }
     }
 
+    struct scoreTests {
+        @Test func addHandScoreToPlayerScore() {
+            var player = Player(name: "Player")
+            #expect(player.score == 0)
+            
+            player.hand.add(Card.standard(pip: .two, suit: .clubs))
+            #expect(player.score == 0)
+            
+            player.addHandScoreToPlayersScore()
+            #expect(player.score == 2)
+        }
+        
+        @Test func addHandScoreToPlayerScoreMulitpleCalls() {
+            var player = Player(name: "Player")
+            #expect(player.score == 0)
+            
+            player.hand.add(Card.standard(pip: .two, suit: .clubs))
+            #expect(player.score == 0)
+            
+            player.addHandScoreToPlayersScore()
+            #expect(player.score == 2)
+            
+            player.addHandScoreToPlayersScore()
+            #expect(player.score == 4)
+        }
+    }
 
 }
 
