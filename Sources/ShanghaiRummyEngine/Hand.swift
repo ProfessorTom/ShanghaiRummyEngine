@@ -8,7 +8,7 @@
 import Foundation
 import PlayingCards
 
-public struct Hand: Codable {
+public struct Hand: Codable, Equatable {
     private(set) var cards = [Card]()
     public var score: Int {
         var sum = 0
