@@ -18,7 +18,7 @@ import Foundation
         ]
     }
     
-    struct defaults {
+    struct intialization {
         @Test func gameInitializationThrowsWhenEmpty() {
             #expect(throws: PlayerCountError.noPlayers) {
                 _ = try Game(players: [])
@@ -46,14 +46,16 @@ import Foundation
             }
         }
         
-        @Test func state() throws {
-            let game = try Game(players: GameTests.testingPlayers)
-            #expect(game.state == .notStarted)
-        }
-        
-        @Test func round() throws {
-            let game = try Game(players: GameTests.testingPlayers)
-            #expect(game.round == Round.twoSets)
+        struct defaults {
+            @Test func state() throws {
+                let game = try Game(players: GameTests.testingPlayers)
+                #expect(game.state == .notStarted)
+            }
+            
+            @Test func round() throws {
+                let game = try Game(players: GameTests.testingPlayers)
+                #expect(game.round == Round.twoSets)
+            }
         }
         
     }
