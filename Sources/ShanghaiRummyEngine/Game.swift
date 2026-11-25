@@ -32,5 +32,7 @@ public struct Game: Codable, Identifiable {
             /// and we default to 11 cards because that is the only repeatable
             /// numbrer of cards that are dealt (the lst three rounds)
         dealer.deal(to: &players, cardCount: numberOfCardsToDeal)
+    public mutating func startGame() {
+        self.state = .playing
     }
 }

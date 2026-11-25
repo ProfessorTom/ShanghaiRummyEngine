@@ -59,5 +59,15 @@ import Foundation
         }
         
     }
+    
+    struct startGame {
+        @Test func startGameChangesGameState() throws {
+            var game = try Game(players: GameTests.testingPlayers)
+            #expect(game.state == .notStarted)
+            
+            game.startGame()
+            #expect(game.state == .playing)
+        }
+    }
 }
 
