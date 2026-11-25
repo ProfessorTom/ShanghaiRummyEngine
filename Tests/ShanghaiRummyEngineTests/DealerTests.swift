@@ -1,0 +1,65 @@
+//
+//  DealerTests.swift
+//  ShanghaiRummyEngine
+//
+//  Created by Tomas Gallucci on 11/16/26.
+//
+
+import Testing
+import PlayingCards
+@testable import ShanghaiRummyEngine
+
+@Suite struct DealerTest {
+    struct draw {
+        @Test func noMoreCardsLeftInShoeDiscardPileHasEnoughCardsToFlush() {
+            let shoe = Shoe(numberOfDecks: 0, includeJokers: false, shuffler: { cards in
+                return
+            })
+            
+            var discardPile = DiscardPile()
+            
+            let bigJoker = Card.joker(.big)
+            let queenOfHearts = Card.standard(pip: .queen, suit: .hearts)
+            
+            // simulate the Queen of Hearts being discarded on top of the Big Joker.
+            // so we'll keep the Queen of Hearts on top of the discard pile and
+            // take the bigJoker and put it back in the Shoe
+            discardPile.push(bigJoker)
+            discardPile.push(queenOfHearts)
+            
+            var dealer = Dealer(shoe: shoe, discardPile: discardPile)
+            let card = dealer.draw()
+            #expect(card == bigJoker)
+        }
+        
+        @Test func noMoreCardsLeftInShoeDiscardPileDoesNOTHaveEnoughCardsToFlush() {
+            let shoe = Shoe(numberOfDecks: 0, includeJokers: false, shuffler: { cards in
+                return
+            })
+            
+            var discardPile = DiscardPile()
+            
+            
+            let queenOfHearts = Card.standard(pip: .queen, suit: .hearts)
+            discardPile.push(queenOfHearts)
+            
+            var dealer = Dealer(shoe: shoe, discardPile: discardPile)
+            let card = dealer.draw()
+            #expect(card == nil)
+        }
+    }
+
+    struct deal {
+        @Test func deal() {
+            var players = [
+                Player(name: "Tom"), Player(name: "Bob"), Player(name: "Krystal")
+            ]
+            
+            var dealer = Dealer()
+            dealer.deal(to: &players, cardCount: 7)
+            print(players)
+            #expect(players.allSatisfy({$0.hand.cards.count == 7}))
+        }
+    }
+
+}
