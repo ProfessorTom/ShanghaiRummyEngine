@@ -35,4 +35,9 @@ public struct Game: Codable, Identifiable {
     public mutating func startGame() {
         self.state = .playing
     }
+    
+    public mutating func endGame() {
+        self.state = .gameOver
+    }
+    
 }

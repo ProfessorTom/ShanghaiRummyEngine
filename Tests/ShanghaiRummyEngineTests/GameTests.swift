@@ -69,5 +69,15 @@ import Foundation
             #expect(game.state == .playing)
         }
     }
+    
+    struct endGame {
+        @Test func endGameChangesStateToGameOver() throws {
+            var game = try Game(players: GameTests.testingPlayers)
+            #expect(game.state == .notStarted)
+
+            game.endGame()
+            #expect(game.state == .gameOver)
+        }
+    }
 }
 
