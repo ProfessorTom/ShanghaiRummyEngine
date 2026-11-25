@@ -13,7 +13,7 @@ public struct Dealer: Codable {
     private var shoe: Shoe
     private var discardPile: DiscardPile
     
-    public init(shoe: Shoe = Shoe(numberOfDecks: 2, shuffler: {$0.shuffle()}), discardPile: DiscardPile = DiscardPile()) {
+    public init(shoe: Shoe = Shoe(numberOfDecks: 2, includeJokers: true, shuffler: {$0.shuffle()}), discardPile: DiscardPile = DiscardPile()) {
         self.shoe = shoe
         self.discardPile = discardPile
     }
