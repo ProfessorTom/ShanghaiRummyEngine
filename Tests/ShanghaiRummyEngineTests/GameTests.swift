@@ -7,6 +7,7 @@
 
 import Testing
 import Foundation
+import PlayingCards
 @testable import ShanghaiRummyEngine
 
 @Suite struct GameTests {
@@ -148,6 +149,44 @@ import Foundation
             }
             
             #expect(states == expectedStates)
+        }
+    }
+    
+    struct declareWinners {
+        @Test func singleWinner() throws {
+            var players = GameTests.testingPlayers
+            
+            players[1].hand.add(Card.joker(.little))
+            players[0].hand.add(Card.standard(pip: .king, suit: .spades))
+            players[2].hand.add(Card.standard(pip: .six, suit: .spades))
+            
+            for i in players.indices {
+                players[i].addHandScoreToPlayersScore()
+            }
+            
+            let game = try Game(players: players)
+            let winners = try game.declareWinners()
+            #expect(winners == [players[2]])
+        }
+        
+        @Test func multipleWinner() throws {
+            var players = GameTests.testingPlayers
+            
+            players[1].hand.add(Card.joker(.little))
+            players[0].hand.add(Card.standard(pip: .eight, suit: .hearts))
+            players[2].hand.add(Card.standard(pip: .eight, suit: .clubs))
+            
+            for i in players.indices {
+                players[i].addHandScoreToPlayersScore()
+            }
+            
+            let game = try Game(players: players)
+            let winners = try game.declareWinners()
+            let expectedWinners = [
+                players[0],
+                players[2],
+            ]
+            #expect(winners == expectedWinners)
         }
     }
 }

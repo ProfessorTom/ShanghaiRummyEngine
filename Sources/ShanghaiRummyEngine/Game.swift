@@ -35,6 +35,14 @@ public struct Game: Codable, Identifiable {
         self.state = .gameOver
     }
     
+    public func declareWinners() throws -> [Player] {
+        guard let lowestScore = players.map(\.score).min() else {
+            throw PlayerCountError.noPlayers
+        }
+        
+        return players.filter { $0.score == lowestScore }
+    }
+    
     public mutating func startRound() {
         self.state = .playing
             // The Game passes the players to the dealer to be dealt to
