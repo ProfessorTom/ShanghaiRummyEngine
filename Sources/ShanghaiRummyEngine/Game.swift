@@ -10,7 +10,6 @@ public struct Game: Codable, Identifiable {
     public init(dealer: Dealer = Dealer(), players: [Player]) throws {
         self.id = UUID()
         
-        self.dealer = dealer
         switch players.count {
         case 0:
             throw PlayerCountError.noPlayers
@@ -23,6 +22,7 @@ public struct Game: Codable, Identifiable {
         }
         
         self.players = players
+        self.dealer = dealer
         self.state = .notStarted
         self.round = .twoSets
     }
