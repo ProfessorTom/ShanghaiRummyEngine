@@ -7,10 +7,21 @@ public struct Game: Codable, Identifiable {
     public var round: Round
     public var state: GameState
     
-    public init(dealer: Dealer = Dealer(), players: [Player] = [Player]()) {
+    public init(dealer: Dealer = Dealer(), players: [Player]) throws {
         self.id = UUID()
         
         self.dealer = dealer
+        switch players.count {
+        case 0:
+            throw PlayerCountError.noPlayers
+        case 1..<3:
+            throw PlayerCountError.notEnoughPlayers(count: players.count)
+        case let count where count > 6: // I might allow more players with more decks. But 6 is really pushing it
+            throw PlayerCountError.tooManyPlayers(count: count)
+        default:
+            break // Valid player count
+        }
+        
         self.players = players
         self.state = .notStarted
         self.round = .twoSets
