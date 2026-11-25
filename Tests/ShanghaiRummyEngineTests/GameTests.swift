@@ -61,7 +61,7 @@ import Foundation
     }
     
     struct startGame {
-        @Test func startGameChangesGameState() throws {
+        @Test func startGameChangesGameStateToPlaying() throws {
             var game = try Game(players: GameTests.testingPlayers)
             #expect(game.state == .notStarted)
             
