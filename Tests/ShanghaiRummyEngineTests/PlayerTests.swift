@@ -55,6 +55,32 @@ import PlayingCards
             #expect(player.numberOfBuysLeft == 3)
         }
     }
+    
+    struct resetHandTests {
+        @Test func resetHand() {
+            var player = Player(name: "Player")
+            let expectedHand = Hand()
+            #expect(player.hand == expectedHand)
+            
+            player.hand.add(Card.standard(pip: .ten, suit: .hearts))
+            #expect(player.hand != expectedHand)
+            
+            player.resetHand()
+            #expect(player.hand == expectedHand)
+        }
+        
+        @Test func resettingHandDoesNotChangeScore() {
+            var player = Player(name: "Player")
+            #expect(player.score == 0)
+            
+            player.hand.add(Card.standard(pip: .king, suit: .diamonds))
+            player.addHandScoreToPlayersScore()
+            #expect(player.score == 10)
+            
+            player.resetHand()
+            #expect(player.score == 10)
+        }
+    }
 
     struct scoreTests {
         @Test func addHandScoreToPlayerScore() {

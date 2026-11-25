@@ -38,6 +38,11 @@ public struct Player: CustomStringConvertible, Codable {
     public mutating func addHandScoreToPlayersScore() {
         self.score += self.hand.score
     }
+    
+    public mutating func resetHand() {
+        self.hand.reset()
+    }
+    
     public var description: String {
         """
         Name: \(name)
