@@ -11,8 +11,7 @@ import PlayingCards
 public struct Player: CustomStringConvertible, Codable {
     public let name: String
     public var hand = Hand()
-    public var score: Int {
-        hand.score
+    public private(set) var score: Int = 0
     }
     
     public var description: String {
