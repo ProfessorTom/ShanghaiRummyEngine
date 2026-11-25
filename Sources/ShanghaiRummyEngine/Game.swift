@@ -4,8 +4,8 @@ public struct Game: Codable, Identifiable {
     var dealer: Dealer
     var players: [Player]
     public let id: UUID
-    public var round: Round
-    public var state: GameState
+    public private(set) var round: Round
+    public private(set) var state: GameState
     
     public init(dealer: Dealer = Dealer(), players: [Player]) throws {
         self.id = UUID()
