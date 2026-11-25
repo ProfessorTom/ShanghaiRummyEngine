@@ -5,12 +5,14 @@ public struct Game: Codable, Identifiable {
     var players: [Player]
     public let id: UUID
     public var round: Round
+    public var state: GameState
     
     public init(dealer: Dealer = Dealer(), players: [Player] = [Player]()) {
         self.id = UUID()
         
         self.dealer = dealer
         self.players = players
+        self.state = .notStarted
         self.round = .twoSets
     }
     
