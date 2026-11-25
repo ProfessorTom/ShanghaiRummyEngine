@@ -4,12 +4,14 @@ public struct Game: Codable, Identifiable {
     var dealer: Dealer
     var players: [Player]
     public let id: UUID
+    public var round: Round
     
     public init(dealer: Dealer = Dealer(), players: [Player] = [Player]()) {
         self.id = UUID()
         
         self.dealer = dealer
         self.players = players
+        self.round = .twoSets
     }
     
     public mutating func startRound(numberOfCardsToDeal: Int = 11) {
