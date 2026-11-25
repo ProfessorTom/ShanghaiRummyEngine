@@ -109,6 +109,20 @@ import PlayingCards
                 #expect(player.score == 4)
             }
         }
+        
+        struct resetScoreTests {
+            @Test func resetScore() {
+                var player = Player(name: "Player")
+                #expect(player.score == 0)
+                
+                player.hand.add(Card.standard(pip: .queen, suit: .hearts))
+                player.addHandScoreToPlayersScore()
+                #expect(player.score == 10)
+                
+                player.resetScore()
+                #expect(player.score == 0)
+            }
+        }
     }
 
 }

@@ -34,6 +34,10 @@ public struct Player: CustomStringConvertible, Codable {
         numberOfBuysLeft -= 1
     }
     
+    // MARK: - score functions
+    public mutating func resetScore() {
+        self.score = 0
+    }
     
     public mutating func addHandScoreToPlayersScore() {
         self.score += self.hand.score
