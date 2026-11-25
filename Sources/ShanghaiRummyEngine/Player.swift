@@ -8,7 +8,7 @@
 import Foundation
 import PlayingCards
 
-public struct Player: CustomStringConvertible, Codable {
+public struct Player: CustomStringConvertible, Codable, Equatable {
     public let name: String
     public var hand = Hand()
     public private(set) var score: Int = 0
