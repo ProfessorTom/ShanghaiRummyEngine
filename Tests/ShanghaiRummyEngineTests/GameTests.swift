@@ -189,4 +189,29 @@ import PlayingCards
             #expect(winners == expectedWinners)
         }
     }
+    
+    struct topOfDiscardPileTests {
+        @Test func discardPileIsEmpty() throws {
+            let game = try Game(players: GameTests.testingPlayers)
+            #expect(game.dealer.numberOfCardsInDiscardPile == 0)
+            
+            let card = game.topCardOfDiscardPlie()
+            #expect(card == nil)
+        }
+        
+        @Test func discardPileHasCards() throws {
+            var game = try Game(players: GameTests.testingPlayers)
+            #expect(game.dealer.numberOfCardsInDiscardPile == 0)
+            
+            var cards = [Card]()
+            
+            for _ in 0..<3 {
+                cards.append(game.dealer.draw()!)
+                game.dealer.addCardToDiscardPile(card: cards.last!)
+            }
+            
+            let card = game.dealer.topCardOfDiscardPile
+            #expect(card == cards.last)
+        }
+    }
 }

@@ -1,4 +1,6 @@
 import Foundation
+import PlayingCards
+import Playgrounds
 
 public struct Game: Codable, Identifiable {
     var dealer: Dealer
@@ -58,6 +60,10 @@ public struct Game: Codable, Identifiable {
         } else {
             endGame()
         }
+    }
+    
+    public func topCardOfDiscardPlie() -> Card? {
+        return dealer.topCardOfDiscardPile
     }
 }
 }
