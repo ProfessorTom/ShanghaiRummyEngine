@@ -12,6 +12,12 @@ import PlayingCards
 public struct Dealer: Codable {
     private var shoe: Shoe
     private var discardPile: DiscardPile
+    public var topCardOfDiscardPile: Card? {
+        return discardPile.peek()
+    }
+    public var numberOfCardsInDiscardPile: Int {
+        return discardPile.count
+    }
     
     public init(shoe: Shoe = Shoe(numberOfDecks: 2, includeJokers: true, shuffler: {$0.shuffle()}), discardPile: DiscardPile = DiscardPile()) {
         self.shoe = shoe
@@ -39,5 +45,9 @@ public struct Dealer: Codable {
                 }
             }
         }
+    }
+    
+    public mutating func addCardToDiscardPile(card: Card) {
+        discardPile.push(card)
     }
 }

@@ -61,5 +61,30 @@ import PlayingCards
             #expect(players.allSatisfy({$0.hand.cards.count == 7}))
         }
     }
+    
+    struct topOfDiscardPileTests {
+        @Test func emptyDiscardPile() {
+            let dealer = Dealer()
+            #expect(dealer.numberOfCardsInDiscardPile == 0)
+            
+            let card = dealer.topCardOfDiscardPile
+            #expect(card == nil)
+        }
+        
+        @Test func discardPileHasCards() {
+            var dealer = Dealer()
+            #expect(dealer.numberOfCardsInDiscardPile == 0)
+            
+            var cards = [Card]()
+            
+            for _ in 0..<3 {
+                cards.append(dealer.draw()!)
+                dealer.addCardToDiscardPile(card: cards.last!)
+            }
+            
+            let card = dealer.topCardOfDiscardPile
+            #expect(card == cards.last)
+        }
+    }
 
 }
