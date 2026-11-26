@@ -27,6 +27,7 @@ public struct Game: Codable, Identifiable {
         self.round = .twoSets
     }
     
+        // MARK: - Game functions
     public mutating func startGame() {
         self.state = .playing
     }
@@ -43,6 +44,7 @@ public struct Game: Codable, Identifiable {
         return players.filter { $0.score == lowestScore }
     }
     
+        // MARK: - Round functions
     public mutating func startRound() {
         self.state = .playing
             // The Game passes the players to the dealer to be dealt to
