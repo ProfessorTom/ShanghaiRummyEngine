@@ -18,6 +18,10 @@ public struct Dealer: Codable {
     public var numberOfCardsInDiscardPile: Int {
         return discardPile.count
     }
+    public var numberOfCardsLeftInDeck: Int {
+        return shoe.numberOfCardsLeftInDeck
+    }
+    
     
     public init(shoe: Shoe = Shoe(numberOfDecks: 2, includeJokers: true, shuffler: {$0.shuffle()}), discardPile: DiscardPile = DiscardPile()) {
         self.shoe = shoe
@@ -37,13 +41,21 @@ public struct Dealer: Codable {
         return shoe.drawCardFromShoe()!
     }
     
-    public mutating func deal(to players: inout [Player], cardCount: Int) {
+    public mutating func deal(to players: inout [Player], cardCount: Int) throws {
         for _ in 0..<cardCount {
             for i in 0..<players.count {
                 if let card = draw() {
                     players[i].hand.add(card)
+                } else {
+                    throw DealError.didNotPassOutAllcards
                 }
             }
+        }
+        
+        if let card = draw() {
+            discardPile.push(card)
+        } else {
+            throw DealError.didNotPutCardOnDiscardPile
         }
     }
     

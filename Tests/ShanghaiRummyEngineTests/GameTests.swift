@@ -86,7 +86,7 @@ import PlayingCards
             var game = try Game(players: GameTests.testingPlayers)
             #expect(game.state == .notStarted)
             
-            game.startRound()
+            try game.startRound()
             #expect(game.state == .playing)
         }
         
@@ -108,7 +108,7 @@ import PlayingCards
             var numberOfCardsDeltToPlayer = getNumberOfCardsDelt(game: &game)
             #expect(numberOfCardsDeltToPlayer.allSatisfy({$0 == 0}))
             
-            game.startRound()
+            try game.startRound()
             numberOfCardsDeltToPlayer = getNumberOfCardsDelt(game: &game)
             #expect(numberOfCardsDeltToPlayer.allSatisfy({$0 == Round.twoSets.cardsToDeal}))
         }

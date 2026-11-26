@@ -47,10 +47,10 @@ public struct Game: Codable, Identifiable {
     }
     
         // MARK: - Round functions
-    public mutating func startRound() {
+    public mutating func startRound() throws {
         self.state = .playing
             // The Game passes the players to the dealer to be dealt to
-        dealer.deal(to: &players, cardCount: round.cardsToDeal)
+        try dealer.deal(to: &players, cardCount: round.cardsToDeal)
     }
     
     public mutating func endRound() {

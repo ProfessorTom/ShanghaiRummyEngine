@@ -50,15 +50,30 @@ import PlayingCards
     }
 
     struct deal {
-        @Test func deal() {
+        @Test func dealCorrectNumberOfCardsToPlayers() throws {
             var players = [
                 Player(name: "Tom"), Player(name: "Bob"), Player(name: "Krystal")
             ]
             
             var dealer = Dealer()
-            dealer.deal(to: &players, cardCount: 7)
-            print(players)
+            try dealer.deal(to: &players, cardCount: 7)
             #expect(players.allSatisfy({$0.hand.cards.count == 7}))
+        }
+        
+        @Test func addsCardToDiscardPile() throws {
+            var players = [
+                Player(name: "Tom"), Player(name: "Bob"), Player(name: "Krystal")
+            ]
+            
+            var dealer = Dealer()
+            #expect(dealer.topCardOfDiscardPile == nil)
+            
+            try dealer.deal(to: &players, cardCount: 7)
+            #expect(dealer.topCardOfDiscardPile != nil)
+            
+            let usedCardCount = (7 * 3) + 1
+            let twoDecksWithJokers = (52 * 2) + 4
+            #expect(dealer.numberOfCardsLeftInDeck == (twoDecksWithJokers - usedCardCount))
         }
     }
     
