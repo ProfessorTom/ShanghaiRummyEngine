@@ -73,6 +73,12 @@ public struct Game: Codable, Identifiable {
             // Game logic decides what happens next
         if let nextRound = round.next() {
             self.round = nextRound
+            
+            if let currentIndex = self.roundStarterIndex {
+                let nextIndex = (currentIndex + 1) % players.count
+                self.roundStarterIndex = nextIndex
+                self.currentPlayerIndex = self.roundStarterIndex
+            }
         } else {
             endGame()
         }

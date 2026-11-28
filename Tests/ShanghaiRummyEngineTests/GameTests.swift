@@ -169,6 +169,32 @@ import PlayingCards
             
             #expect(states == expectedStates)
         }
+        
+        @Test func roundStarterAndCurrentPlayerIndex() throws {
+            let players = GameTests.testingPlayers
+            var game = try Game(players: players)
+            let startingIndex = 1
+            
+            try game.startGame(players[startingIndex])
+            #expect(game.roundStarterIndex == startingIndex)
+            
+            try game.startRound() // we probably don't need this line, but as `startRound()` matures, we'll likely need it to keep class invariants
+            game.endRound()
+            var indexes = [
+                game.roundStarterIndex,
+                game.currentPlayerIndex
+            ]
+            #expect(indexes.allSatisfy {$0 == startingIndex + 1})
+            
+            // wrap-arround after we've been trough all player index
+            try game.startRound() // we probably don't need this line either, but...
+            game.endRound()
+            indexes = [
+                game.roundStarterIndex,
+                game.currentPlayerIndex
+            ]
+            #expect(indexes.allSatisfy {$0 == 0})
+        }
     }
     
     struct declareWinners {
