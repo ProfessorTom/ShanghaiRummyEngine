@@ -8,8 +8,9 @@
 import Foundation
 import PlayingCards
 
-public struct Player: CustomStringConvertible, Codable, Equatable {
+public struct Player: CustomStringConvertible, Codable, Equatable, Identifiable, Sendable {
     public let name: String
+    public let id: UUID
     public var hand = Hand()
     public private(set) var score: Int = 0
     public private(set) var numberOfBuysLeft: Int = 0 {
@@ -23,6 +24,7 @@ public struct Player: CustomStringConvertible, Codable, Equatable {
     
     public init(name: String) {
         self.name = name
+        self.id = UUID()
         resetNumberOfBuys()
     }
     
