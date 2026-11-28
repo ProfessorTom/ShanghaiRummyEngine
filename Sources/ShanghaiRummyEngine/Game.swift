@@ -6,8 +6,14 @@ public struct Game: Codable, Identifiable {
     var dealer: Dealer
     var players: [Player]
     public let id: UUID
+    
     public private(set) var round: Round
     public private(set) var state: GameState
+    
+    private(set) var gameStarterIndex: Int?
+    private(set) var roundStarterIndex: Int?
+    private(set) var currentPlayerIndex: Int?
+    
     
     public init(dealer: Dealer = Dealer(), players: [Player]) throws {
         self.id = UUID()
@@ -30,7 +36,11 @@ public struct Game: Codable, Identifiable {
     }
     
         // MARK: - Game functions
-    public mutating func startGame() {
+    public mutating func startGame(_ startingPlayer: Player) throws {
+        self.gameStarterIndex = try calculateFirstPlayerIndex(player: startingPlayer)
+        self.roundStarterIndex = self.gameStarterIndex
+        self.currentPlayerIndex = self.gameStarterIndex
+        
         self.state = .playing
     }
     
@@ -44,6 +54,12 @@ public struct Game: Codable, Identifiable {
         }
         
         return players.filter { $0.score == lowestScore }
+    }
+    
+        // MARK: - private Game functions
+    private func calculateFirstPlayerIndex(player: Player) throws -> Int {
+        guard let index = players.firstIndex(where: { $0.id == player.id }) else { throw PlayerError.playerDoesNotExist(player: player)}
+        return index
     }
     
         // MARK: - Round functions

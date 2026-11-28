@@ -63,11 +63,30 @@ import PlayingCards
     
     struct startGame {
         @Test func startGameChangesGameStateToPlaying() throws {
-            var game = try Game(players: GameTests.testingPlayers)
+            let players = GameTests.testingPlayers
+            var game = try Game(players: players)
             #expect(game.state == .notStarted)
             
-            game.startGame()
+            try game.startGame(players[1])
             #expect(game.state == .playing)
+        }
+        
+        @Test func startGameSetsStartingPlayer() throws {
+            let players = GameTests.testingPlayers
+            var game = try Game(players: players)
+            #expect(game.state == .notStarted)
+            
+            try game.startGame(players[1])
+            #expect(game.gameStarterIndex == 1)
+        }
+        
+        @Test func startGameSetsRoundStarter() throws {
+            let players = GameTests.testingPlayers
+            var game = try Game(players: players)
+            #expect(game.roundStarterIndex == nil)
+            
+            try game.startGame(players[2])
+            #expect(game.gameStarterIndex == 2)
         }
     }
     
